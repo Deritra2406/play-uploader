@@ -1,0 +1,53 @@
+name: Upload to Google Play
+
+on:
+  workflow_dispatch:
+    inputs:
+      package_name:
+        description: 'Android application package name (e.g. com.example.app)'
+        required: true
+        type: string
+      track:
+        description: 'Google Play release track'
+        required: true
+        type: choice
+        default: internal
+        options:
+          - internal
+          - alpha
+          - beta
+          - production
+      language:
+        description: 'Store listing language code (e.g. en-US)'
+        required: true
+        type: string
+        default: en-US
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install
+          fi
+
+      - name: Upload to Google Play Console
+        env:
+          SERVICE_ACCOUNT_JSON: ${{ secrets.SERVICE_ACCOUNT_JSON }}
+          PACKAGE_NAME: ${{ inputs.package_name }}
+          TRACK: ${{ inputs.track }}
+          LANGUAGE: ${{ inputs.language }}
+        run: node scripts/upload.js
