@@ -1,0 +1,15 @@
+{
+  "name": "play-uploader",
+  "version": "1.0.0",
+  "description": "Zero-cost GitHub Actions uploader for Google Play Console releases and store listing assets via Google Play Developer API v3.",
+  "main": "scripts/upload.js",
+  "scripts": {
+    "start": "node scripts/upload.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  }
+}
